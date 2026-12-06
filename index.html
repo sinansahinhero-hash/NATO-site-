@@ -438,11 +438,11 @@ async function profilAra(m){
     $("#pr").querySelectorAll("[data-pid]").forEach(b=>b.onclick=()=>{profilId=b.dataset.pid;render()});
   }catch(e){$("#pr").innerHTML=`<div class="card"><p style="margin:0">${esc(e.message)}</p></div>`}
 };
-let t=null;
-$("#ps").onclick=ara;
-$("#pq").onkeydown=e=>{if(e.key==="Enter"
-$("#pq").oninput= async () =>{clearTimeout(t);t=
-await ara();
+ let t=null;
+ $("#ps").onclick=ara;
+ $("#pq").onkeydown=e=>{if(e.key==="Enter"
+ $("#pq").oninput= async () =>{clearTimeout(t);t=
+ await ara();
 }
 
 /* ---- Log ---- */
