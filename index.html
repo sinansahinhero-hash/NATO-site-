@@ -433,17 +433,18 @@ async function profilAra(m){
   const ara=async()=>{
     const q=$("#pq").value.trim();
     try{
-      const l=await api("/api/profiles?q="+encodeURIComponent(q));
-      $("#pr").innerHTML=l.length?l.map(p=>`<div class="card row sp"><span class="row">${pAv(p)}<span><b>${esc(p.mcName)}</b><br><small style="color:var(--mute)">${esc(p.username)}</small></span></span><button data-pid="${esc(p.id)}">Profili aç</button></div>`).join(""):`<div class="card"><p style="margin:0">Sonuç yok. Kişi siteye en az bir kez giriş yapmış olmalı.</p></div>`;
-      $("#pr").querySelectorAll("[data-pid]").forEach(b=>b.onclick=()=>{profilId=b.dataset.pid;render()});
-    }catch(e){$("#pr").innerHTML=`<div class="card"><p style="margin:0">${esc(e.message)}</p></div>`}
-  };
-  let t=null;
-  $("#ps").onclick=ara;
-  $("#pq").onkeydown=e=>{if(e.key==="Enter")ara()};
-  $("#pq").oninput=()=>{clearTimeout(t);t=setTimeout(ara,350)};
+    const l=await api("/api/profiles?q="+encodeURIComponent(q));
+    $("#pr").innerHTML=l.length?l.map(p=>`<div class="card row sp"><span class="row">${pAv(p)}<span><b>${esc(p.mcName)}</b><br><small style="color:var(--mute)">${esc(p.username)}</small></span></span><button data-pid="${esc(p.id)}">Profili aç</button></div>`).join(""):`<div class="card"><p style="margin:0">Sonuç yok. Kişi siteye en az bir kez giriş yapmış olmalı.</p></div>`;
+    $("#pr").querySelectorAll("[data-pid]").forEach(b=>b.onclick=()=>{profilId=b.dataset.pid;render()});
+  }catch(e){$("#pr").innerHTML=`<div class="card"><p style="margin:0">${esc(e.message)}</p></div>`}
+};
+let t=null;
+$("#ps").onclick=ara;
+$("#pq").onkeydown=e=>{if(e.key==="Enter")ara()};
+$("#pq").oninput=()=>{clearTimeout(t);t=setTimeout(ara,350)};
 await ara();
 }
+  
 
 /* ---- Log ---- */
 const LOGT={
