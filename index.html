@@ -438,12 +438,26 @@ async function profilAra(m){
     $("#pr").querySelectorAll("[data-pid]").forEach(b=>b.onclick=()=>{profilId=b.dataset.pid;render()});
   }catch(e){$("#pr").innerHTML=`<div class="card"><p style="margin:0">${esc(e.message)}</p></div>`}
 };
-let t=null;
-  $("#ps").onclick=ara;
-  $("#pq").onkeydown=e=>{if(e.key==="Enter")ara()};
-  $("#pq").oninput=()=>{clearTimeout(t);t=setTimeout(ara,350)};
-  await ara();
-  }
+let t = null;
+
+$("#ps").onclick = ara;
+
+$("#pq").onkeydown = e => {
+    if (e.key === "Enter") {
+        // Enter tuşu işlemleri buraya gelebilir
+    }
+};
+
+$("#pq").oninput = () => {
+    clearTimeout(t);
+    t = setTimeout(async () => {
+        try {
+            await ara();
+        } catch (err) {
+            console.error(err);
+        }
+    }, 300);
+};
 
 /* ---- Log ---- */
 const LOGT={
