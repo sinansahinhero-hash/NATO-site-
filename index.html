@@ -407,7 +407,6 @@ function profilHtml(p,acts){
     ${x.ranks.length?x.ranks.map(r=>`<div class="row sp line"><span><b>${esc(r.name)}</b> <small style="color:var(--mute)">· ${esc(r.guilds.join(", ")||"Tüm sunucular")}</small></span>${acts&&r.canTake?`<button class="rm" data-take="${r.id}" data-gk="${esc(x.key)}">Rütbeyi al</button>`:""}</div>`).join(""):`<p style="margin:0">Rütbe yok.</p>`}
   </div>`).join("");
 }
-}
 function profilBagla(m,p,reload){
   m.querySelectorAll("[data-kick]").forEach(b=>b.onclick=async()=>{
     if(!confirm("Bu kişi gruptan atılsın mı? Rolleri, kişi /update yazınca alınır."))return;
