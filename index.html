@@ -6,13 +6,13 @@
 <title>NATO</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0f1a;--panel:#121b2c;--line:#24324d;--gold:#ffb800;--text:#e8edf6;--mute:#93a1ba;--blue:#0a8fc9;--ok:#2fbf71;--bad:#e5484d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#0a0f1a;--panel:#121b2c;--line:#24324d;--gold:#ffb800;--ice:#9fd8ff;--text:#e8edf6;--mute:#93a1ba;--blue:#0a8fc9;--ok:#2fbf71;--bad:#e5484d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#13243f,var(--bg) 60%) fixed;color:var(--text);font:400 16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
 h1,h2,h3,.brand{font-family:Oswald,Impact,sans-serif;letter-spacing:.02em;margin:0}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:14px;padding:12px 16px;background:#0d1627;border-bottom:3px solid var(--gold)}
-.brand{font-size:32px;font-weight:700;color:var(--gold);flex:1}
+.brand{font-size:32px;font-weight:700;color:var(--gold);flex:1;display:flex;align-items:flex-end;gap:10px}
 button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:10px 16px;color:var(--text);background:var(--line)}
 button:disabled{opacity:.5;cursor:default}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -43,6 +43,7 @@ h2.t{font-size:28px;color:var(--gold);margin-bottom:16px}
 .sp{justify-content:space-between}
 input,select,textarea{width:100%;background:#0a0f1a;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:11px 12px;font:inherit}
 input[type=checkbox]{width:auto}
+input[type=color]{padding:2px;height:44px}
 label{display:block;color:var(--mute);font-size:14px;margin:12px 0 4px}
 label.chk{display:flex;gap:8px;align-items:center;margin:6px 0;color:var(--text)}
 .badge{font-size:13px;padding:2px 10px;border-radius:99px;background:var(--line)}
@@ -55,11 +56,13 @@ label.chk{display:flex;gap:8px;align-items:center;margin:6px 0;color:var(--text)
 .avatar img{width:100%;height:100%;object-fit:cover}
 .line{padding:8px 0;border-top:1px solid var(--line)}
 .err{color:#ff9aa0;margin:10px 0 0;min-height:1.4em}
-footer{border-top:1px solid var(--line);background:#0d1627;padding:22px 16px calc(22px + env(safe-area-inset-bottom,0px));text-align:center}
+footer{position:relative;margin-top:14px;border-top:1px solid var(--line);background:#0d1627;padding:22px 16px calc(22px + env(safe-area-inset-bottom,0px));text-align:center}
+footer::before{content:"";position:absolute;left:0;right:0;top:-10px;height:12px;background:radial-gradient(circle at 12px 12px,#eaf6ff 11px,transparent 12px) 0 0/24px 12px repeat-x}
 footer nav{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
 footer a,footer button.l{color:var(--text);background:none;padding:4px;text-decoration:underline;text-underline-offset:3px}
 footer small{color:var(--mute)}
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--gold);border-radius:14px;max-width:min(440px,92vw);width:100%;padding:22px;max-height:90vh;overflow:auto}
+dialog.wide{max-width:min(660px,94vw)}
 dialog::backdrop{background:#000b}
 .oauth{width:100%;padding:14px;margin-top:10px;font-weight:600}
 .discord{background:#5865f2;color:#fff}
@@ -71,13 +74,42 @@ dialog::backdrop{background:#000b}
 .addf{margin-top:10px}
 .addf input,.addf select{width:auto}
 code{background:#0a0f1a;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px;word-break:break-all}
-@media(prefers-reduced-motion:reduce){#drawer,#scrim{transition:none}}
+details.srv{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#0a0f1a}
+details.srv summary{cursor:pointer;font-weight:600}
+.srvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:10px}
+.srv-i{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.srv-i img,.srv-i .ph{width:32px;height:32px;border-radius:50%;flex:none}
+.srv-i .ph{display:grid;place-items:center;background:var(--line);color:var(--gold);font-weight:700}
+.srv-i .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:14px}
+.grid2 .card{margin:0}
+.price b{color:var(--gold);font-size:22px}
+.card ul{margin:0;padding-left:20px;color:var(--mute)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
+#snow i{position:absolute;top:-12px;width:var(--z);height:var(--z);background:#fff;border-radius:50%;opacity:.8;animation:fall var(--d) linear var(--l) infinite}
+@keyframes fall{to{transform:translate3d(var(--x),105vh,0)}}
+.pile{background:none;border:0;padding:0;width:54px;height:36px;cursor:pointer;transform-origin:50% 100%;transform:scale(var(--s,1));transition:transform .25s}
+.pile svg{width:100%;height:100%;display:block}
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#13243f,#070b14)}
+.sp-box{position:relative;width:190px;height:190px;display:grid;place-items:center}
+.sp-ring{position:absolute;inset:0;border-radius:50%;border:4px solid #1c2c48;border-top-color:var(--gold);border-right-color:var(--ice);animation:spin 1s linear infinite}
+.sp-logo{font:700 46px Oswald,Impact,sans-serif;color:var(--gold);letter-spacing:.06em}
+@keyframes spin{to{transform:rotate(360deg)}}
+#splash.open{opacity:0;visibility:hidden;transition:opacity .7s ease .25s,visibility 0s .95s}
+#splash.open .sp-box{transform:scale(2.4);opacity:0;transition:transform .8s ease,opacity .5s ease}
+body.ready main{animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){#drawer,#scrim{transition:none}#snow{display:none}.sp-ring{animation:none}body.ready main{animation:none}}
 </style>
 </head>
 <body>
+<div id="splash"><div class="sp-box"><div class="sp-ring"></div><div class="sp-logo">NATO</div></div></div>
+<div id="snow" aria-hidden="true"></div>
 <header>
   <button class="icon" id="homeBtn" aria-label="Menüyü aç">⌂</button>
-  <div class="brand">NATO</div>
+  <div class="brand">NATO
+    <button class="pile" id="pile" aria-label="Kar yığını, 5 kez dokun" title="Karı temizle!"><svg viewBox="0 0 54 36"><path d="M2 35 Q5 16 20 14 Q27 3 36 13 Q50 15 52 35Z" fill="#eaf6ff"/><path d="M10 35 Q14 24 24 23 Q32 22 40 35Z" fill="#cfe6fa"/><circle cx="18" cy="24" r="1.6" fill="#9fd8ff"/><circle cx="34" cy="22" r="1.6" fill="#9fd8ff"/></svg></button>
+  </div>
   <div id="authSlot"></div>
 </header>
 <div id="scrim"></div>
@@ -93,7 +125,7 @@ code{background:#0a0f1a;border:1px solid var(--line);border-radius:6px;padding:1
   <small>© NATO. Resmî Discord ve Minecraft topluluğu.</small>
 </footer>
 <dialog id="dlg"></dialog>
-<script>window.onerror=function(m,s,l){var e=document.getElementById("main");if(e)e.innerHTML='<div style="padding:16px;color:#ff9aa0">Hata: '+m+' (satır '+l+')</div>'};</script>
+<script>window.onerror=function(m,s,l){var e=document.getElementById("main");if(e)e.innerHTML='<div style="padding:16px;color:#ff9aa0">Hata: '+m+' (satır '+l+')</div>';var sp=document.getElementById("splash");if(sp)sp.remove()};</script>
 <script>
 const BRANSLAR = [
  {ad:"Kara Kuvvetleri",acik:"Karadan sorumlu branştır.",birim:["BÖRÜ","KHO","MUHABERE ARAMA KURTARMA"]},
@@ -113,13 +145,19 @@ const DOCS = {
  privacy:["Gizlilik Politikası","Bu metin yer tutucudur. Discord (kullanıcı adı, avatar, e-posta, sunucu listesi) ve Minecraft adı verisinin neden alındığını, profillerin diğer kullanıcılara görünebildiğini ve verilerin nasıl saklandığını buraya yaz."]
 };
 const KAT = {ban:"Ban Affı",destek:"Discord Destek",askeri:"Askerî Şikayet",ulusal:"Ulusal Şikayet"};
-const PERM_ETIKET = {...KAT,gruplar:"Grup istekleri"};
+const PERM_ETIKET = {...KAT,gruplar:"Grup istekleri",log:"Log bölümünü görme"};
 const DURUM = {open:"Açık",locked:"Kilitli",closed:"Kapalı"};
 const GDURUM = {pending:"Beklemede",approved:"Onaylandı",rejected:"Reddedildi"};
+const SIPD = {pending:"Onay bekliyor",approved:"Onaylandı",rejected:"Reddedildi"};
+const PLUS = {
+ plusplus:{ad:"NATO Plus+",hafta:5000,ay:20000,list:["Takma adını düzenleme: istediğin ad (oyun adın) biçiminde","İstediğin ad ve renkte 1 adet özel rol","NATO Plus+ rolü"]},
+ plus:{ad:"NATO Plus",hafta:3000,ay:12000,list:["Takma adını düzenleme: istediğin ad (oyun adın) biçiminde","NATO Plus rolü"]}
+};
 
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dt=t=>new Date(t).toLocaleString("tr-TR",{dateStyle:"short",timeStyle:"short"});
+const fmt=n=>Number(n).toLocaleString("tr-TR");
 async function api(path,opt={}){
   const r=await fetch(path,{method:opt.method||"GET",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:opt.body?JSON.stringify(opt.body):undefined});
   let d=null;try{d=await r.json()}catch(e){}
@@ -127,13 +165,37 @@ async function api(path,opt={}){
   return d;
 }
 
-let me=null,view="home",ticketId=null,timer=null,profilId=null,ytab=null,gtab="srv",ggroup=null,logKind="all";
-const isStaff=()=>me&&me.perms.length>0;
-const canLog=()=>me&&(me.isOwner||me.canManage||me.perms.includes("gruplar"));
+let me=null,plus=null,view="home",ticketId=null,timer=null,profilId=null,ytab=null,gtab="srv",ggroup=null,logKind="all",logQ="";
+const isStaff=()=>me&&me.perms.some(p=>KAT[p]);
+const canLog=()=>me&&(me.isOwner||me.perms.includes("log"));
+
+/* ---- Kar ve yığın ---- */
+(function(){const s=$("#snow");for(let i=0;i<34;i++){const f=document.createElement("i");const z=2+Math.random()*4;f.style.cssText=`left:${Math.random()*100}%;--z:${z}px;--d:${8+Math.random()*10}s;--l:-${Math.random()*14}s;--x:${Math.random()*80-40}px`;s.appendChild(f)}})();
+let pileHits=0;
+function pileSetup(){const p=$("#pile");p.hidden=!!(plus&&plus.snowClaimed);pileHits=0;p.style.setProperty("--s",1)}
+$("#pile").onclick=async()=>{
+  const p=$("#pile");
+  pileHits++;
+  p.style.setProperty("--s",Math.max(.1,1-pileHits*.2));
+  if(pileHits<5)return;
+  if(!me){
+    pileHits=0;p.style.setProperty("--s",1);
+    modal(`<h3 style="font-size:24px;color:var(--gold)">Kar hediyesi ❄️</h3><p style="color:var(--mute)">Karı temizledin! Hediyeni almak için önce giriş yapmalısın. Giriş yaptıktan sonra karı yeniden temizle.</p><button class="primary" id="pl">Giriş Yap</button>`);
+    $("#pl").onclick=loginModal;return;
+  }
+  try{
+    await api("/api/plus/snow",{method:"POST"});
+    plus={...(plus||{}),snowClaimed:true};p.hidden=true;
+    modal(`<h3 style="font-size:24px;color:var(--gold)">Tebrikler! ❄️</h3><p style="color:var(--mute)">Karı temizledin ve 2 haftalık NATO Plus+ kazandın. Üyeliğin kısa süre içinde ana sunucuda aktif olur. NATO Plus sayfasından takma adını ve özel rolünü ayarlayabilirsin.</p><button class="gold" onclick="dlg.close()">Harika</button>`);
+  }catch(e){
+    if(e.status===409){plus={...(plus||{}),snowClaimed:true};p.hidden=true}else{pileHits=0;p.style.setProperty("--s",1)}
+    modal(`<h3 style="font-size:24px;color:var(--gold)">Kar hediyesi</h3><p style="color:var(--mute)">${esc(e.message)}</p><button onclick="dlg.close()">Kapat</button>`);
+  }
+};
 
 /* ---- Menü ---- */
 function bolumler(){
-  const l=[["home","Ana Sayfa"],["destek","Destek"],["bransl","Branşlar"],["emek","Emeği Geçenler"],["gruplar","Gruplar"],["profil","Profil Ara"],["hesap","Hesap"],["botlar","Botlar"]];
+  const l=[["home","Ana Sayfa"],["destek","Destek"],["plus","NATO Plus"],["bransl","Branşlar"],["emek","Emeği Geçenler"],["gruplar","Gruplar"],["profil","Profil Ara"],["hesap","Hesap"],["botlar","Botlar"]];
   if(me&&(me.isOwner||me.canManage))l.push(["yonetim","Yönetim"]);
   if(canLog())l.push(["log","Log"]);
   return l;
@@ -145,7 +207,7 @@ $("#scrim").onclick=()=>drawer(false);
 $("#drawer").onclick=e=>{const b=e.target.closest("[data-go]");if(b){go(b.dataset.go);drawer(false)}};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")drawer(false)});
 const dlg=$("#dlg");
-function modal(h,lock){dlg.innerHTML=h;dlg.oncancel=lock?e=>e.preventDefault():null;if(!dlg.open)dlg.showModal()}
+function modal(h,lock,wide){dlg.innerHTML=h;dlg.className=wide?"wide":"";dlg.oncancel=lock?e=>e.preventDefault():null;if(!dlg.open)dlg.showModal()}
 document.querySelectorAll("[data-doc]").forEach(b=>b.onclick=()=>{const d=DOCS[b.dataset.doc];modal(`<h3 style="font-size:24px;color:var(--gold)">${d[0]}</h3><p style="color:var(--mute)">${d[1]}</p><button onclick="dlg.close()">Kapat</button>`)});
 
 /* ---- Üst şerit ---- */
@@ -175,7 +237,7 @@ function mcModal(){
     catch(e){$("#er").textContent=e.message;$("#ms").disabled=false}
   };
 }
-async function logout(){try{await api("/api/logout",{method:"POST"})}catch(e){}me=null;if(dlg.open)dlg.close();authSlot();go("home")}
+async function logout(){try{await api("/api/logout",{method:"POST"})}catch(e){}me=null;plus=null;if(dlg.open)dlg.close();authSlot();pileSetup();go("home")}
 
 /* ---- Yönlendirme ---- */
 function go(v){view=v;ticketId=null;profilId=null;clearInterval(timer);buildDrawer();render();window.scrollTo(0,0)}
@@ -194,6 +256,7 @@ async function render(){
   else if(view==="bransl")m.innerHTML=`<h2 class="t">Askerî Branşlar ve Birimler</h2>`+BRANSLAR.map(b=>`<div class="card"><h3>${b.ad}</h3><p>${b.acik}</p><div class="tags">${b.birim.map(x=>`<span class="tag">${x}</span>`).join("")}</div></div>`).join("");
   else if(view==="emek")m.innerHTML=`<h2 class="t">Emeği Geçenler</h2>`+EMEK.map(e=>`<div class="card row"><div class="avatar">${e[0][0]}</div><div><h3>${e[0]}</h3><b>${e[1]}</b><p style="margin:0">${e[2]}</p></div></div>`).join("");
   else if(view==="botlar")m.innerHTML=`<h2 class="t">Botlar</h2>`+BOTLAR.map(b=>`<div class="card row"><div class="avatar">${b[0][0]}</div><div><h3>${b[0]}</h3><p style="margin:0">${b[1]}</p></div></div>`).join("");
+  else if(view==="plus")await plusSayfa(m);
   else if(!me)needLogin({destek:"Destek",gruplar:"Gruplar",profil:"Profil Ara",hesap:"Hesap",yonetim:"Yönetim",log:"Log"}[view]||"");
   else if(view==="destek")await destek(m);
   else if(view==="gruplar")await gruplar(m);
@@ -202,6 +265,53 @@ async function render(){
   else if(view==="yonetim")await yonetim(m);
   else if(view==="log")await logSayfa(m);
   }catch(e){fail(e)}
+}
+
+/* ---- NATO Plus ---- */
+async function plusSayfa(m){
+  let st=null;
+  if(me){try{st=await api("/api/plus/status");plus=st;pileSetup()}catch(e){}}
+  const mem=st&&st.member;
+  const cards=["plusplus","plus"].map(k=>{const t=PLUS[k];return `<div class="card"><h3>${t.ad}</h3><p class="price"><b>${fmt(t.hafta)}</b> altın / hafta<br><b>${fmt(t.ay)}</b> altın / ay</p><ul>${t.list.map(x=>`<li>${x}</li>`).join("")}</ul></div>`}).join("");
+  let h=`<h2 class="t">NATO Plus</h2>
+  <div class="card"><p style="margin:0">NATO Plus, topluluğa destek olan üyelere özel ayrıcalıklar sunan üyeliktir ve sadece <b>NATO ana sunucusunda</b> geçerlidir. Ödeme oyun içi altınla yapılır; siparişin onaylanınca üyeliğin başlar. Üyelik bitince rolün ve özel ayarların kaldırılır, takma adın oyun adına döner. İstersen üyeliği başkasına hediye edebilirsin.</p></div>
+  <div class="grid2">${cards}</div>`;
+  if(!me){m.innerHTML=h+`<div class="card" style="margin-top:14px"><p>Satın almak için giriş yapmalısın.</p><button class="primary" id="l2">Giriş Yap</button></div>`;$("#l2").onclick=loginModal;return}
+  if(mem){
+  const kalan=Math.max(0,Math.ceil((new Date(mem.expiresAt)-Date.now())/86400000));
+    h+=`<div class="card" style="margin-top:14px"><h3>Üyeliğin</h3>
+    <p><b style="color:var(--text)">${PLUS[mem.tier].ad}</b> · Bitiş: ${dt(mem.expiresAt)} (${kalan} gün kaldı)</p>
+    <label>Takma adın</label><input id="pn" maxlength="32" value="${esc(mem.nick||"")}" placeholder="İstediğin ad">
+    <p style="margin:8px 0 0">Sunucuda görünecek ad: <b id="pnp" style="color:var(--text)"></b></p>
+    ${mem.tier==="plusplus"?`<label>Özel rol adı</label><input id="prn" maxlength="30" value="${esc(mem.roleName||"")}" placeholder="Boş bırakırsan rol verilmez"><label>Rol rengi</label><input id="prc" type="color" value="${esc(mem.roleColor||"#ffb800")}">`:`<p style="margin:10px 0 0">Özel rol sadece NATO Plus+ üyelerine açıktır.</p>`}
+    <button class="gold" id="psave" style="margin-top:12px">Kaydet</button><div class="err" id="er2"></div></div>`;
+  }
+h+=`<div class="card" style="margin-top:14px"><h3>Satın al</h3>
+  <label>Üyelik</label><select id="pk"><option value="plusplus">NATO Plus+</option><option value="plus">NATO Plus</option></select>
+  <label>Süre</label><select id="pp"><option value="week">1 hafta</option><option value="month">1 ay</option></select>
+  <p style="margin:10px 0 0">Tutar: <b id="pprice" style="color:var(--gold)"></b></p>
+  <label>Hediye (isteğe bağlı): kişinin Discord ID’si veya Minecraft adı</label><input id="pg" autocomplete="off" placeholder="Boş bırakırsan kendin için alırsın">
+  <button class="gold" id="pbuy" style="margin-top:12px">Satın al</button><div class="err" id="er"></div></div>`;
+  if(st&&st.orders.length)h+=`<h3 style="margin:22px 0 10px;font-size:22px">Siparişlerim</h3>`+st.orders.map(o=>`<div class="card row sp"><span><b style="color:var(--text)">${PLUS[o.tier].ad}</b> · ${o.period==="week"?"1 hafta":"1 ay"} · ${fmt(o.price)} altın${o.gift?" · hediye: "+esc(o.recipient):""}<br><small style="color:var(--mute)">${dt(o.createdAt)}</small></span><span class="badge b-${o.status}">${SIPD[o.status]}</span></div>`).join("");
+  m.innerHTML=h;
+  const upd=()=>{const t=PLUS[$("#pk").value];$("#pprice").textContent=fmt($("#pp").value==="week"?t.hafta:t.ay)+" altın"};
+  $("#pk").onchange=upd;$("#pp").onchange=upd;upd();
+  $("#pbuy").onclick=async()=>{
+    const er=$("#er");$("#pbuy").disabled=true;
+    try{await api("/api/plus/orders",{method:"POST",body:{tier:$("#pk").value,period:$("#pp").value,target:$("#pg").value}});render()}
+    catch(e){er.style.color="";er.textContent=e.message;$("#pbuy").disabled=false}
+  };
+if(mem){
+    const prev=()=>{const n=$("#pn").value.trim();$("#pnp").textContent=n?`${n} (${me.mcName})`:me.mcName};
+    $("#pn").oninput=prev;prev();
+    $("#psave").onclick=async()=>{
+      const body={nick:$("#pn").value};
+      if(mem.tier==="plusplus"){body.roleName=$("#prn").value;body.roleColor=$("#prc").value}
+      const er=$("#er2");
+      try{await api("/api/plus/settings",{method:"POST",body});er.style.color="var(--ok)";er.textContent="Kaydedildi. Birkaç saniye içinde Discord’da uygulanır."}
+      catch(e){er.style.color="";er.textContent=e.message}
+    };
+  }
 }
 
 /* ---- Destek ---- */
@@ -225,40 +335,52 @@ async function destek(m){
   m.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ticketId=+b.dataset.t;render()});
 }
 async function ticketView(m){
-  const d=await api("/api/tickets/"+ticketId);
+  let d;
+  try{d=await api("/api/tickets/"+ticketId)}
+catch(e){if(e.status===404){ticketId=null;clearInterval(timer);return render()}throw e}
   const t=d.ticket,st=d.canStaff;
-  const typing=document.activeElement&&document.activeElement.id==="mt"&&document.activeElement.value;
-  if(typing)return;
   const canWrite=t.status==="open"||(t.status==="locked"&&st);
+  const gl=(st&&d.ownerInfo.guilds)||[];
+  const gh=st?`<details class="srv"><summary>Bulunduğu Discord sunucuları (${gl.length})</summary><div class="srvs">${gl.map(g=>`<div class="srv-i">${g.icon?`<img src="https://cdn.discordapp.com/icons/${esc(g.id)}/${esc(g.icon)}.png?size=64" alt="">`:`<span class="ph">${esc((g.name||"?")[0])}</span>`}<span class="nm">${esc(g.name)}</span></div>`).join("")||"<span style='color:var(--mute)'>Bilgi yok</span>"}</div></details>`:"";
   m.innerHTML=`<button id="bk">← Taleplere dön</button>
   <div class="card" style="margin-top:14px"><div class="row sp"><h3>#${t.id} ${esc(t.subject)}</h3><span class="badge b-${t.status}">${DURUM[t.status]}</span></div><p style="margin:0">${esc(t.categoryName)} · ${esc(t.owner)}${t.claimedBy?" · Sahiplenen: "+esc(t.claimedBy):""}</p></div>
+  ${t.status==="closed"?`<div class="note">Bu talep kapatıldı ve 1 dakika içinde silinecek.</div>`:""}
   ${st?`<div class="card"><h3>Yetkili bölümü</h3>
     <div class="row"><button class="gold" data-a="${t.claimedBy?"unclaim":"claim"}">${t.claimedBy?"Sahiplenmeyi bırak":"Sahiplen"}</button>
     <button data-a="${t.status==="locked"?"unlock":"lock"}" ${t.status==="closed"?"disabled":""}>${t.status==="locked"?"Kilidi aç":"Kilitle"}</button>
     <button class="danger" data-a="${t.status==="closed"?"reopen":"close"}">${t.status==="closed"?"Yeniden aç":"Kapat"}</button></div>
-    <p style="margin:14px 0 6px">Talep sahibi: <b>${esc(d.ownerInfo.username)}</b> (Discord ID ${esc(d.ownerInfo.id)}) · Minecraft: <b>${esc(d.ownerInfo.mcName)}</b> (${esc(d.ownerInfo.mcEdition)})</p>
-    <p style="margin:0 0 6px">Bulunduğu Discord sunucuları:</p><div class="tags">${(d.ownerInfo.guilds||[]).map(g=>`<span class="tag">${esc(g.name)}</span>`).join("")||"<span style='color:var(--mute)'>Bilgi yok</span>"}</div></div>`:""}
-  <div class="card"><h3>Yazışma</h3>${d.messages.map(x=>`<div class="msg ${x.isStaff?"staff":""}"><small>${esc(x.author)}${x.isStaff?" (yetkili)":""} · ${dt(x.at)}</small><br>${esc(x.body)}</div>`).join("")}
+    <p style="margin:14px 0 0">Talep sahibi: <b>${esc(d.ownerInfo.username)}</b> (Discord ID ${esc(d.ownerInfo.id)}) · Minecraft: <b>${esc(d.ownerInfo.mcName)}</b> (${esc(d.ownerInfo.mcEdition)})</p>${gh}</div>`:""}
+  <div class="card"><h3>Yazışma</h3>${d.messages.map(x=>`<div class="msg ${x.isStaff?"staff":""}"><small>${esc(x.author)}${x.isStaff&&x.author!=="Sistem"?" (yetkili)":""} · ${dt(x.at)}</small><br>${esc(x.body)}</div>`).join("")}
    ${canWrite?`<textarea id="mt" rows="3" maxlength="2000" placeholder="Mesajını yaz"></textarea><button class="primary" id="ms" style="margin-top:8px">Gönder</button><div class="err" id="er"></div>`:`<p style="margin:10px 0 0">Bu talebe mesaj yazılamıyor.</p>`}</div>`;
   $("#bk").onclick=()=>{ticketId=null;clearInterval(timer);render()};
   const ms=$("#ms");
   if(ms)ms.onclick=async()=>{const v=$("#mt").value.trim();if(!v)return;ms.disabled=true;try{await api(`/api/tickets/${t.id}/messages`,{method:"POST",body:{body:v}});$("#mt").value="";render()}catch(e){$("#er").textContent=e.message;ms.disabled=false}};
   m.querySelectorAll("[data-a]").forEach(b=>b.onclick=async()=>{try{await api(`/api/tickets/${t.id}/action`,{method:"POST",body:{action:b.dataset.a}});render()}catch(e){alert(e.message)}});
-  clearInterval(timer);timer=setInterval(()=>{if(view==="destek"&&ticketId!==null)render();else clearInterval(timer)},8000);
-}
+  clearInterval(timer);
+  timer=setInterval(()=>{
+    if(view!=="destek"||ticketId===null){clearInterval(timer);return}
+    const a=document.activeElement;
+    if((a&&a.id==="mt"&&a.value)||document.querySelector("details.srv[open]"))return;
+    render();
+  },8000);
+  }
 
 /* ---- Gruplar ---- */
 async function gruplar(m){
   const g=await api("/api/groups");
   const branches=[...new Set(g.map(x=>x.branch))];
   let h=`<h2 class="t">Gruplar</h2><div class="note">Bir gruba istek at. Yetkililer onaylayınca, Discord’da NATO botuna <b>/update</b> yazdığında o grubun rolleri verilir.</div>`;
-  h+=branches.map(b=>`<div class="card"><h3>${esc(b)}</h3>${g.filter(x=>x.branch===b).map(x=>`<div class="row sp line"><span>${esc(x.label)}</span>${x.status?`<span class="badge b-${x.status}">${GDURUM[x.status]}</span>`:""}${(!x.status||x.status==="rejected")?`<button data-g="${x.key}">${x.status?"Tekrar istek at":"İstek at"}</button>`:""}</div>`).join("")}</div>`).join("");
+  h+=branches.map(b=>`<div class="card"><h3>${esc(b)}</h3>${g.filter(x=>x.branch===b).map(x=>`<div class="row sp line"><span>${esc(x.label)}</span><span class="row">${x.status?`<span class="badge b-${x.status}">${GDURUM[x.status]}</span>`:""}${(!x.status||x.status==="rejected")?`<button data-g="${x.key}">${x.status?"Tekrar istek at":"İstek at"}</button>`:""}${x.status==="approved"?`<button class="rm" data-leave="${x.key}">Gruptan ayrıl</button>`:""}</span></div>`).join("")}</div>`).join("");
   if(me.perms.includes("gruplar")||me.canManage){
     const p=await api("/api/groups/pending");
     h+=`<h3 style="margin:22px 0 10px;font-size:22px">Bekleyen istekler</h3>`+(p.length?p.map(r=>`<div class="card row sp"><span><b>${esc(r.username)}</b> (${esc(r.mcName)}) → ${esc(r.group)}</span><span class="row"><button class="ok" data-d="approved" data-i="${r.id}">Onayla</button><button class="danger" data-d="rejected" data-i="${r.id}">Reddet</button></span></div>`).join(""):`<div class="card"><p style="margin:0">Bekleyen istek yok.</p></div>`);
-  }
-  m.innerHTML=h;
+                                                                                                                                                              }
+m.innerHTML=h;
   m.querySelectorAll("[data-g]").forEach(b=>b.onclick=async()=>{try{await api(`/api/groups/${b.dataset.g}/request`,{method:"POST"});render()}catch(e){alert(e.message)}});
+  m.querySelectorAll("[data-leave]").forEach(b=>b.onclick=async()=>{
+    if(!confirm("Bu gruptan ayrılmak istediğine emin misin? Rollerin, Discord’da /update yazınca alınır."))return;
+    try{await api(`/api/groups/${b.dataset.leave}/leave`,{method:"POST"});render()}catch(e){alert(e.message)}
+  });
   m.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{try{await api("/api/groups/requests/"+b.dataset.i,{method:"POST",body:{decision:b.dataset.d}});render()}catch(e){alert(e.message)}});
 }
 
@@ -270,7 +392,7 @@ async function hesap(m){
   $("#lo").onclick=logout;
   try{const p=await api("/api/profiles/me");$("#hp").innerHTML=profilHtml(p,false)}
   catch(e){$("#hp").innerHTML=`<div class="card"><p style="margin:0">${esc(e.message)}</p></div>`}
-}
+  }
 
 /* ---- Profil ---- */
 function pAv(p){
@@ -285,6 +407,7 @@ function profilHtml(p,acts){
     ${x.ranks.length?x.ranks.map(r=>`<div class="row sp line"><span><b>${esc(r.name)}</b> <small style="color:var(--mute)">· ${esc(r.guilds.join(", ")||"Tüm sunucular")}</small></span>${acts&&r.canTake?`<button class="rm" data-take="${r.id}" data-gk="${esc(x.key)}">Rütbeyi al</button>`:""}</div>`).join(""):`<p style="margin:0">Rütbe yok.</p>`}
   </div>`).join("");
 }
+}
 function profilBagla(m,p,reload){
   m.querySelectorAll("[data-kick]").forEach(b=>b.onclick=async()=>{
     if(!confirm("Bu kişi gruptan atılsın mı? Rolleri, kişi /update yazınca alınır."))return;
@@ -294,6 +417,7 @@ function profilBagla(m,p,reload){
     if(!confirm("Rütbe alınsın mı? Rolü, kişi /update yazınca alınır."))return;
     try{await api("/api/manage/rank/take",{method:"POST",body:{target:p.id,groupKey:b.dataset.gk,rankIds:[Number(b.dataset.take)]}});reload()}catch(e){alert(e.message)}
   });
+  }
 }
 async function profilAra(m){
   if(profilId!==null){
@@ -303,21 +427,24 @@ async function profilAra(m){
     profilBagla(m,p,()=>render());
     return;
   }
+}
   m.innerHTML=`<h2 class="t">Profil Ara</h2>
   <div class="card"><label style="margin-top:0">Minecraft adı, Discord adı veya Discord ID</label>
   <div class="row"><input id="pq" style="flex:1;min-width:180px" autocomplete="off"><button class="gold" id="ps">Ara</button></div></div>
   <div id="pr"></div>`;
   const ara=async()=>{
     const q=$("#pq").value.trim();
-    if(q.length<2){$("#pr").innerHTML=`<div class="card"><p style="margin:0">En az 2 karakter yaz.</p></div>`;return}
     try{
       const l=await api("/api/profiles?q="+encodeURIComponent(q));
       $("#pr").innerHTML=l.length?l.map(p=>`<div class="card row sp"><span class="row">${pAv(p)}<span><b>${esc(p.mcName)}</b><br><small style="color:var(--mute)">${esc(p.username)}</small></span></span><button data-pid="${esc(p.id)}">Profili aç</button></div>`).join(""):`<div class="card"><p style="margin:0">Sonuç yok. Kişi siteye en az bir kez giriş yapmış olmalı.</p></div>`;
       $("#pr").querySelectorAll("[data-pid]").forEach(b=>b.onclick=()=>{profilId=b.dataset.pid;render()});
     }catch(e){$("#pr").innerHTML=`<div class="card"><p style="margin:0">${esc(e.message)}</p></div>`}
   };
+  let t=null;
   $("#ps").onclick=ara;
   $("#pq").onkeydown=e=>{if(e.key==="Enter")ara()};
+  $("#pq").oninput=()=>{clearTimeout(t);t=setTimeout(ara,350)};
+  await ara();
   }
 
 /* ---- Log ---- */
@@ -326,16 +453,43 @@ const LOGT={
  approve:["Onaylandı","b-open",l=>`<b>${esc(l.actor)}</b>, <b>${esc(l.target)}</b> kişisinin <b>${esc(l.group)}</b> isteğini onayladı.`],
  reject:["Reddedildi","b-closed",l=>`<b>${esc(l.actor)}</b>, <b>${esc(l.target)}</b> kişisinin <b>${esc(l.group)}</b> isteğini reddetti.`],
  kick:["Gruptan atıldı","b-closed",l=>`<b>${esc(l.actor)}</b>, <b>${esc(l.target)}</b> kişisini <b>${esc(l.group)}</b> grubundan çıkardı.`],
+ leave:["Gruptan ayrıldı","b-closed",l=>`<b>${esc(l.actor)}</b>, <b>${esc(l.group)}</b> grubundan kendi isteğiyle ayrıldı.`],
  rank_give:["Rütbe verildi","b-open",l=>`<b>${esc(l.actor)}</b>, <b>${esc(l.target)}</b> kişisine <b>${esc(l.group)}</b> grubunda rütbe verdi: ${esc(l.detail||"")}`],
- rank_take:["Rütbe alındı","b-closed",l=>`<b>${esc(l.actor)}</b>, <b>${esc(l.target)}</b> kişisinden <b>${esc(l.group)}</b> grubunda rütbe aldı: ${esc(l.detail||"")}`]
+ rank_take:["Rütbe alındı","b-closed",l=>`<b>${esc(l.actor)}</b>, <b>${esc(l.target)}</b> kişisinden <b>${esc(l.group)}</b> grubunda rütbe aldı: ${esc(l.detail||"")}`],
+ ticket:["Talep silindi","b-locked",l=>esc(l.detail||"")]
 };
+async function ticketLogModal(id){
+  try{
+    const d=await api("/api/logs/"+id+"/messages");
+    modal(`<h3 style="font-size:22px;color:var(--gold)">#${d.id} ${esc(d.subject)}</h3>
+    <p style="color:var(--mute)">Açan: <b>${esc(d.opener)}</b> · Kapatan: <b>${esc(d.closer)}</b> · ${d.count} mesaj</p>
+    <div style="max-height:50vh;overflow:auto">${d.messages.map(x=>`<div class="msg ${x.isStaff?"staff":""}"><small>${esc(x.author)}${x.isStaff&&x.author!=="Sistem"?" (yetkili)":""} · ${dt(x.at)}</small><br>${esc(x.body)}</div>`).join("")}</div>
+    <button onclick="dlg.close()" style="margin-top:12px">Kapat</button>`,false,true);
+  }catch(e){alert(e.message)}
+}
 async function logSayfa(m){
-  const rows=await api("/api/logs?kind="+logKind);
-  const tabs=[["all","Tümü"],["group","Grup istekleri"],["rank","Rütbe işlemleri"]];
-  m.innerHTML=`<h2 class="t">Log</h2>
-  <div class="tabs">${tabs.map(t=>`<button data-lk="${t[0]}" class="${t[0]===logKind?"on":""}">${t[1]}</button>`).join("")}</div>
-  ${rows.length?rows.map(l=>{const t=LOGT[l.kind]||[l.kind,"",x=>esc(x.kind)];return `<div class="card"><div class="row sp"><span class="badge ${t[1]}">${t[0]}</span><small style="color:var(--mute)">${dt(l.at)}</small></div><p style="margin:8px 0 0;color:var(--text)">${t[2](l)}</p></div>`}).join(""):`<div class="card"><p style="margin:0">Henüz kayıt yok.</p></div>`}`;
+  const tabs=[["all","Tümü"],["group","Grup istekleri"],["rank","Rütbe işlemleri"],["ticket","Talepler"]];
+  if(me.isOwner)tabs.push(["plus","Plus siparişleri"]);
+  let body="";
+  if(logKind==="plus"){
+    const rows=await api("/api/plus/orders");
+    body=rows.length?rows.map(o=>`<div class="card"><div class="row sp"><span class="badge b-${o.status}">${SIPD[o.status]}</span><small style="color:var(--mute)">${dt(o.createdAt)}</small></div>
+      <p style="margin:8px 0 0;color:var(--text)"><b>${esc(o.buyer)}</b>${o.gift?` → hediye: <b>${esc(o.recipient)}</b>`:""} · ${PLUS[o.tier].ad} · ${o.period==="week"?"1 hafta":"1 ay"} · ${fmt(o.price)} altın</p>
+      ${o.status==="pending"?`<div class="row" style="margin-top:10px"><button class="ok sm" data-od="approved" data-i="${o.id}">Onayla</button><button class="danger sm" data-od="rejected" data-i="${o.id}">Reddet</button></div>`:""}</div>`).join(""):`<div class="card"><p style="margin:0">Henüz sipariş yok.</p></div>`;
+  }else{
+    const rows=await api(`/api/logs?kind=${logKind}&q=${encodeURIComponent(logQ)}`);
+    body=rows.length?rows.map(l=>{const t=LOGT[l.kind]||[l.kind,"",x=>esc(x.detail||"")];return `<div class="card"><div class="row sp"><span class="badge ${t[1]}">${t[0]}</span><small style="color:var(--mute)">${dt(l.at)}</small></div><p style="margin:8px 0 0;color:var(--text)">${t[2](l)}</p>${l.kind==="ticket"?`<button class="sm" style="margin-top:10px" data-lm="${l.id}">Mesajları gör</button>`:""}</div>`}).join(""):`<div class="card"><p style="margin:0">Kayıt bulunamadı.</p></div>`;
+  }
+m.innerHTML=`<h2 class="t">Log</h2>
+  ${logKind==="plus"?"":`<div class="card"><label style="margin-top:0">Ara: kişi adı, rütbe, grup ya da Discord ID</label><div class="row"><input id="lq" style="flex:1;min-width:180px" autocomplete="off" value="${esc(logQ)}"><button class="gold" id="lqb">Ara</button></div></div>`}
+  <div class="tabs">${tabs.map(t=>`<button data-lk="${t[0]}" class="${t[0]===logKind?"on":""}">${t[1]}</button>`).join("")}</div>${body}`;
   m.querySelectorAll("[data-lk]").forEach(b=>b.onclick=()=>{logKind=b.dataset.lk;render()});
+  const lq=$("#lq");
+  if(lq){const go2=()=>{logQ=lq.value.trim();render()};$("#lqb").onclick=go2;lq.onkeydown=e=>{if(e.key==="Enter")go2()}}
+  m.querySelectorAll("[data-lm]").forEach(b=>b.onclick=()=>ticketLogModal(b.dataset.lm));
+  m.querySelectorAll("[data-od]").forEach(b=>b.onclick=async()=>{
+    try{await api(`/api/plus/orders/${b.dataset.i}/decision`,{method:"POST",body:{decision:b.dataset.od}});render()}catch(e){alert(e.message)}
+  });
 }
 
 /* ---- Yönetim ---- */
@@ -350,8 +504,8 @@ function bindAdmin(root){
       if(!confirm(d.dataset.ask||"Silinsin mi?"))return;
       try{await api(d.dataset.del,{method:"DELETE"});reloadY()}catch(x){alert(x.message)}
       return;
-    }
-    const s=e.target.closest("[data-send]");
+  }
+  const s=e.target.closest("[data-send]");
     if(s){
       const f=s.closest(".addf");
       const body=JSON.parse(f.dataset.extra||"{}");
@@ -387,13 +541,11 @@ async function ySt(b){
     const perms=[...b.querySelectorAll(".chk input:checked")].map(i=>i.value);
     try{await api("/api/admin/staff",{method:"POST",body:{discordId:$("#ai").value.trim(),perms}});reloadY()}catch(e){$("#er").textContent=e.message}
   };
-  b.querySelectorAll("[data-r]").forEach(x=>x.onclick=async()=>{
+b.querySelectorAll("[data-r]").forEach(x=>x.onclick=async()=>{
     if(!confirm("Bu kişinin yetkisi alınsın mı?"))return;
     try{await api("/api/admin/staff/"+x.dataset.r,{method:"DELETE"});reloadY()}catch(e){alert(e.message)}
   });
-      }
-
-/* ---- Grup Ayarları: 3 basit adım ---- */
+}
 const srvName=(c,id)=>{const s=c.servers.find(x=>x.guildId===id);return s?s.name:id};
 const srvOpts=c=>c.servers.map(s=>`<option value="${esc(s.guildId)}">${esc(s.name)}</option>`).join("");
 const roleRow=(c,r,url)=>`<div class="row sp line"><span>${esc(srvName(c,r.guildId))} · <code>${esc(r.roleId)}</code></span><button class="rm" data-del="${url}/${r.id}">Sil</button></div>`;
@@ -403,10 +555,15 @@ async function yGrup(b){
   b.innerHTML=`<div class="note">Sırayla ilerle: önce <b>sunucuları</b> ekle, sonra <b>grupları</b> (branş ve birimler), en son her grubun <b>rütbelerini</b>.</div>
   <div class="tabs">${tabs.map(t=>`<button data-gt="${t[0]}" class="${t[0]===gtab?"on":""}">${t[1]}</button>`).join("")}</div><div id="gbody"></div>`;
   b.querySelectorAll("[data-gt]").forEach(x=>x.onclick=()=>{gtab=x.dataset.gt;yGrup(b)});
+const c=await api("/api/admin/config");
+  const tabs=[["srv","1. Sunucular"],["grp","2. Gruplar"],["rk","3. Rütbeler"]];
+  b.innerHTML=`<div class="note">Sırayla ilerle: önce <b>sunucuları</b> ekle, sonra <b>grupları</b> (branş ve birimler), en son her grubun <b>rütbelerini</b>.</div>
+  <div class="tabs">${tabs.map(t=>`<button data-gt="${t[0]}" class="${t[0]===gtab?"on":""}">${t[1]}</button>`).join("")}</div><div id="gbody"></div>`;
+  b.querySelectorAll("[data-gt]").forEach(x=>x.onclick=()=>{gtab=x.dataset.gt;yGrup(b)});
   const g=$("#gbody");
   if(gtab==="srv")gSrv(g,c);else if(gtab==="grp")gGrp(g,c);else gRk(g,c);
   bindAdmin(g);
-}
+  }
 function gSrv(g,c){
   g.innerHTML=`<div class="card"><h3>Sunucular</h3><p>Botun bulunduğu ve rol verebileceği Discord sunucuları. Rol vereceğin her sunucu burada olmalı.</p>
    ${c.servers.map(s=>`<div class="row sp line"><span><b>${esc(s.name)}</b> · <code>${esc(s.guildId)}</code></span><button class="rm" data-del="/api/admin/servers/${esc(s.guildId)}" data-ask="Bu sunucu ve bu sunucudaki tüm rol tanımları silinsin mi?">Sil</button></div>`).join("")||"<p style='margin:0'>Henüz sunucu yok.</p>"}
@@ -422,7 +579,7 @@ function gGrp(g,c){
    <b>Üye rolü</b><p style="font-size:14px;margin:4px 0 0">Gruba onaylanan herkese /update ile verilir.</p>
    ${x.roles.map(r=>roleRow(c,r,"/api/admin/group-roles")).join("")}
    ${c.servers.length?addForm("/api/admin/group-roles",{groupKey:x.key},`<select name="guildId" style="flex:1;min-width:130px">${srvOpts(c)}</select><input name="roleId" placeholder="Rol ID" inputmode="numeric" style="flex:1;min-width:130px">`,"Rol ekle"):`<p style="margin:8px 0 0">Önce Sunucular sekmesinden sunucu ekle.</p>`}
-  </div>`).join("")}`;
+</div>`).join("")}`;
 }
 function gRk(g,c){
   if(!c.groups.length){g.innerHTML=`<div class="card"><p style="margin:0">Önce Gruplar sekmesinden grup ekle.</p></div>`;return}
@@ -437,10 +594,9 @@ function gRk(g,c){
   ${gr.ranks.map(r=>`<div class="card"><div class="row sp"><h3 style="margin:0">${esc(r.name)}</h3><button class="rm" data-del="/api/admin/ranks/${r.id}" data-ask="Rütbe silinsin mi?">Rütbeyi sil</button></div>
    ${r.roles.length?r.roles.map(x=>roleRow(c,x,"/api/admin/rank-roles")).join(""):`<p style="margin:8px 0 0">Bu rütbeye henüz rol bağlı değil.</p>`}
    ${c.servers.length?addForm("/api/admin/rank-roles",{rankId:r.id},`<select name="guildId" style="flex:1;min-width:130px">${srvOpts(c)}</select><input name="roleId" placeholder="Başka bir rol ID" inputmode="numeric" style="flex:1;min-width:130px">`,"+ Rol ekle"):""}
-  </div>`).join("")||`<div class="card"><p style="margin:0">Bu grupta henüz rütbe yok.</p></div>`}`;
+    </div>`).join("")||`<div class="card"><p style="margin:0">Bu grupta henüz rütbe yok.</p></div>`}`;
   $("#gsel").onchange=e=>{ggroup=e.target.value;yGrup($("#ybody"))};
 }
-
 async function yRutbe(b){
   const d=await api("/api/manage/overview");
   if(!d.groups.length){b.innerHTML=`<div class="card"><p style="margin:0">Yönetebileceğin bir grup yok.</p></div>`;return}
@@ -453,7 +609,7 @@ async function yRutbe(b){
    <div class="row"><button class="gold" id="rv">Rütbe ver</button><button class="danger" id="ra">Rütbe al</button></div><div class="err" id="er"></div></div>`;
   const draw=()=>{
     const g=d.groups.find(x=>x.key===$("#rg").value);
-    $("#rr").innerHTML=g.ranks.map(r=>`<label class="chk"><input type="checkbox" value="${r.id}"> ${esc(r.name)}</label>`).join("")||"<p style='margin:0'>Bu grupta rütbe yok ya da hiçbirini verme yetkin yok.</p>";
+  $("#rr").innerHTML=g.ranks.map(r=>`<label class="chk"><input type="checkbox" value="${r.id}"> ${esc(r.name)}</label>`).join("")||"<p style='margin:0'>Bu grupta rütbe yok ya da hiçbirini verme yetkin yok.</p>";
   };
   $("#rg").onchange=draw;draw();
   const send=async path=>{
@@ -482,6 +638,7 @@ async function yYetki(b){
   <h3 style="margin:22px 0 10px;font-size:22px">Verilmiş yetkiler</h3><div id="yl"></div>`;
   const list=async()=>{
     const rows=await api("/api/manage/perms?group="+encodeURIComponent($("#yg").value));
+  const rows=await api("/api/manage/perms?group="+encodeURIComponent($("#yg").value));
     $("#yl").innerHTML=rows.length?rows.map(p=>`<div class="card row sp"><span><b>${esc(p.mcName||p.username||p.userId)}</b> <small style="color:var(--mute)">${esc(p.userId)}</small><br>${esc(p.rankName||"Tüm rütbeler")}${p.canDelegate?" · yetki verebilir":""}</span><button class="rm" data-pd="${p.id}">Sil</button></div>`).join(""):`<div class="card"><p style="margin:0">Bu grupta verilmiş yetki yok.</p></div>`;
     $("#yl").querySelectorAll("[data-pd]").forEach(x=>x.onclick=async()=>{
       if(!confirm("Bu yetki silinsin mi?"))return;
@@ -496,17 +653,32 @@ async function yYetki(b){
   $("#yg").onchange=draw;draw();
   $("#yv").onclick=async()=>{
     const rankIds=[...b.querySelectorAll("#yr input:checked")].map(i=>+i.value);
-    const er=$("#er");
+const er=$("#er");
     try{
       await api("/api/manage/perms",{method:"POST",body:{groupKey:$("#yg").value,target:$("#yt").value,rankIds,canDelegate:me.isOwner&&$("#yd").checked}});
       er.style.color="var(--ok)";er.textContent="Yetki verildi.";list();
     }catch(e){er.style.color="";er.textContent=e.message}
   };
-}
+  }
 
-/* ---- Başlangıç ---- */
-authSlot();buildDrawer();render();
-api("/api/me").then(u=>{me=u;authSlot();buildDrawer();render();if(me&&!me.mcName)mcModal()}).catch(()=>{});
+/* ---- Başlangıç: yükleme animasyonu, sonra açılış ---- */
+let opened=false;
+function openSplash(){
+  if(opened)return;opened=true;
+  const sp=$("#splash");
+  if(sp){sp.classList.add("open");setTimeout(()=>sp.remove(),1300)}
+  document.body.classList.add("ready");
+  if(me&&!me.mcName)mcModal();
+}
+setTimeout(openSplash,8000);
+(async()=>{
+  const t0=Date.now();
+  try{me=await api("/api/me")}catch(e){me=null}
+  if(me){try{plus=await api("/api/plus/status")}catch(e){}}
+  authSlot();buildDrawer();pileSetup();
+  await render();
+  setTimeout(openSplash,Math.max(0,1000-(Date.now()-t0)));
+})();
 </script>
 </body>
 </html>
