@@ -417,7 +417,6 @@ function profilBagla(m,p,reload){
     try{await api("/api/manage/rank/take",{method:"POST",body:{target:p.id,groupKey:b.dataset.gk,rankIds:[Number(b.dataset.take)]}});reload()}catch(e){alert(e.message)}
   });
   }
-}
 async function profilAra(m){
   if(profilId!==null){
     const p=await api("/api/profiles/"+encodeURIComponent(profilId));
